@@ -390,7 +390,8 @@ impl Drop for IosWindow {
         }
         self.inner.renderer.borrow().destroy();
         self.inner.ui_window.setHidden(true);
-        if let Some(close) = self.inner.callbacks.close.borrow_mut().take() {
+        let close = self.inner.callbacks.close.borrow_mut().take();
+        if let Some(close) = close {
             close();
         }
     }

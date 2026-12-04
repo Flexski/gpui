@@ -80,7 +80,10 @@ impl Shared {
                 AppLifecyclePhase::Disconnected => {}
             }
         }
-        if let Some(mut callback) = self.lifecycle.borrow_mut().take() {
+        // Take the callback in its own statement: a temporary in an `if let` scrutinee would
+        // keep the borrow alive through the body and panic when the callback is put back.
+        let callback = self.lifecycle.borrow_mut().take();
+        if let Some(mut callback) = callback {
             callback(phase);
             let mut slot = self.lifecycle.borrow_mut();
             if slot.is_none() {
@@ -136,7 +139,8 @@ define_class!(
         #[unsafe(method(applicationDidReceiveMemoryWarning:))]
         fn did_receive_memory_warning(&self, _application: &UIApplication) {
             let shared = shared();
-            if let Some(mut callback) = shared.memory_warning.borrow_mut().take() {
+            let callback = shared.memory_warning.borrow_mut().take();
+            if let Some(mut callback) = callback {
                 callback();
                 let mut slot = shared.memory_warning.borrow_mut();
                 if slot.is_none() {
