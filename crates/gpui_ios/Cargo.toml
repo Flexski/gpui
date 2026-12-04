@@ -1,0 +1,49 @@
+[package]
+name = "gpui_ios"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+license = "Apache-2.0"
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/gpui_ios.rs"
+doctest = false
+
+[features]
+default = []
+font-kit = ["gpui_apple/font-kit"]
+runtime_shaders = ["gpui_apple/runtime_shaders"]
+
+[dependencies]
+gpui.workspace = true
+
+[target.'cfg(target_os = "ios")'.dependencies]
+anyhow.workspace = true
+collections.workspace = true
+futures.workspace = true
+gpui_apple.workspace = true
+log.workspace = true
+objc2.workspace = true
+objc2-core-foundation.workspace = true
+objc2-foundation = { workspace = true, features = [
+    "NSArray",
+    "NSBundle",
+    "NSDictionary",
+    "NSEnumerator",
+    "NSNotification",
+    "NSOperation",
+    "NSRunLoop",
+    "NSSet",
+    "NSString",
+    "NSURL",
+    "NSValue",
+    "block2",
+] }
+objc2-quartz-core = { workspace = true, features = ["CADisplayLink"] }
+objc2-ui-kit.workspace = true
+raw-window-handle.workspace = true
+serde_json.workspace = true
+uuid.workspace = true

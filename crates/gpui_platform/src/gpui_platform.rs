@@ -34,6 +34,7 @@ pub fn current_platform(headless: bool) -> Rc<dyn Platform> {
         target_os = "linux",
         target_os = "freebsd",
         target_os = "macos",
+        target_os = "ios",
         target_os = "windows"
     )))]
     compile_error!("this fork carries no backend for this platform yet");
@@ -41,6 +42,11 @@ pub fn current_platform(headless: bool) -> Rc<dyn Platform> {
     #[cfg(target_os = "macos")]
     {
         Rc::new(gpui_macos::MacPlatform::new(headless))
+    }
+
+    #[cfg(target_os = "ios")]
+    {
+        Rc::new(gpui_ios::IosPlatform::new(headless))
     }
 
     #[cfg(target_os = "windows")]
